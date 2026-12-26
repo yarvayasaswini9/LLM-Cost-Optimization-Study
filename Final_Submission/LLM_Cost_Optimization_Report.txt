@@ -1,0 +1,91 @@
+=================================================================
+          LLM COST OPTIMIZATION STUDY
+=================================================================
+
+1. OBJECTIVE
+Compare Gemini models for invoice Order ID extraction.
+Evaluate accuracy, completion, latency and estimated cost.
+
+2. ORIGINAL EXPERIMENT
+Five invoice test cases per model were intended.
+Original results are read from the preserved CSV backup.
+
+-----------------------------------------------------------------
+Gemini 3.5 Flash-Lite
+-----------------------------------------------------------------
+Requests attempted: 5
+Successful requests: 5
+Correct responses: 5
+Completion rate: 100.0%
+Accuracy among successful requests: 100.0%
+Average latency: 0.895 seconds
+Median latency: 0.867 seconds
+Total estimated cost: $0.0001698
+Average input tokens: 63.20
+Average output tokens: 6.00
+
+-----------------------------------------------------------------
+Gemini 3.1 Flash-Lite
+-----------------------------------------------------------------
+Requests attempted: 5
+Successful requests: 5
+Correct responses: 5
+Completion rate: 100.0%
+Accuracy among successful requests: 100.0%
+Average latency: 25.357 seconds
+Median latency: 1.893 seconds
+Total estimated cost: $0.0001240
+Average input tokens: 63.20
+Average output tokens: 6.00
+
+-----------------------------------------------------------------
+Gemini 3.5 Flash
+-----------------------------------------------------------------
+Requests attempted: 5
+Successful requests: 1
+Correct responses: 1
+Completion rate: 20.0%
+Accuracy among successful requests: 100.0%
+Average latency: 63.975 seconds
+Median latency: 63.975 seconds
+Total estimated cost: $0.0001485
+Average input tokens: 63.00
+Average output tokens: 6.00
+
+
+3. ONE-INVOICE VALIDATION TEST
+This is a separate test, not part of the original experiment.
+Model: gemini-3.5-flash-lite
+Expected ID: ORD-5012
+Response: ORD-5012
+Correct: Yes
+Input tokens: 63
+Output tokens: 6
+Reported thinking tokens: 0
+Latency: 3.265 seconds
+Estimated cost: $0.0000339
+
+4. API LIMITATIONS
+- Original Gemini 3.5 Flash results include quota failures.
+- Its successful-only accuracy is not its overall completion rate.
+- The one-invoice validation is too small for broad conclusions.
+
+5. THINKING TOKEN NOTES
+- Original CSV did not record thinking-token counts.
+- The new validation test records reported thinking tokens.
+- A reported zero does not prove that no internal thinking occurred.
+
+6. COST AND STUDY LIMITATIONS
+- Costs use the assumed prices in the experiment script.
+- They are estimates, not confirmed billing charges.
+- Only five original invoices were tested per model.
+- Latency can vary with network and API conditions.
+
+7. CONCLUSION
+The original experiment provides preliminary evidence for comparing
+model accuracy, speed and estimated cost on invoice extraction.
+Results should be validated with a larger test dataset.
+
+=================================================================
+                  END OF REPORT
+=================================================================

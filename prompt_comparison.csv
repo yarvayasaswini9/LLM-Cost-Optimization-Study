@@ -1,0 +1,6 @@
+Prompt,Response,Input Tokens,Output Tokens,Latency,Estimated Cost USD
+A_Original,Order ID: 9912,14,8,1.415,2.42e-05
+B_Short,"It looks like you didn't include the text or image of Invoice #9912! 
+
+Please paste the invoice details or upload the document, and I'll find the Order ID for you right away.",11,45,1.298,0.0001158
+C_Structured,9912,13,4,0.494,1.39e-05

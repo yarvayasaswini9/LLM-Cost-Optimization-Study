@@ -1,0 +1,10 @@
+{"query": "Extract order ID from invoice", "context": ["Invoice #9912", "Invoice #9912"]}
+{"query": "Extract the order ID from this invoice", "context": ["Invoice #9912"]}
+{"query": "Summarize refund policy in one line", "context": ["Refunds are allowed within 30 days with receipt."]}
+{"query": "Compare SQL vs NoSQL trade-offs for ledger writes", "context": ["ACID matters"]}
+{"query": "Debug a Python KeyError when reading JSON", "context": ["dict.get(key) avoids KeyError"]}
+{"query": "Extract customer email from text", "context": ["Contact: billing@example.com"]}
+{"query": "Draft a SQL migration to add an index on orders(user_id)", "context": ["Postgres 16"]}
+{"query": "Summarize refund policy in 1 sentence", "context": ["Refunds are allowed within 30 days."]}
+{"query": "Architect a multi-region retry queue with edge cases", "context": ["Idempotency keys required"]}
+{"query": "Parse total amount due", "context": ["Total: $142.50"]}

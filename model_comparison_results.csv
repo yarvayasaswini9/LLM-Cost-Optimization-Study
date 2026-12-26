@@ -1,0 +1,16 @@
+Model,Expected ID,Response,Correct,Input Tokens,Output Tokens,Latency,Estimated Cost USD
+gemini-3.5-flash-lite,ORD-5012,ORD-5012,Yes,63,6,0.971,3.39e-05
+gemini-3.5-flash-lite,ORD-7821,ORD-7821,Yes,63,6,0.777,3.39e-05
+gemini-3.5-flash-lite,ORD-6346,ORD-6346,Yes,63,6,0.867,3.39e-05
+gemini-3.5-flash-lite,ORD-2005,ORD-2005,Yes,64,6,1.079,3.4200000000000005e-05
+gemini-3.5-flash-lite,ORD-4689,ORD-4689,Yes,63,6,0.78,3.39e-05
+gemini-3.1-flash-lite,ORD-5012,ORD-5012,Yes,63,6,5.232,2.475e-05
+gemini-3.1-flash-lite,ORD-7821,ORD-7821,Yes,63,6,0.992,2.475e-05
+gemini-3.1-flash-lite,ORD-6346,ORD-6346,Yes,63,6,1.394,2.475e-05
+gemini-3.1-flash-lite,ORD-2005,ORD-2005,Yes,64,6,1.893,2.5e-05
+gemini-3.1-flash-lite,ORD-4689,ORD-4689,Yes,63,6,117.273,2.475e-05
+gemini-3.5-flash,ORD-5012,ORD-5012,Yes,63,6,63.975,0.0001485
+gemini-3.5-flash,ORD-7821,API ERROR,No,,,,
+gemini-3.5-flash,ORD-6346,API ERROR,No,,,,
+gemini-3.5-flash,ORD-2005,API ERROR,No,,,,
+gemini-3.5-flash,ORD-4689,API ERROR,No,,,,

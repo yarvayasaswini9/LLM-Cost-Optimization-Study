@@ -1,0 +1,16 @@
+Prompt Style,Expected ID,Response,Correct,Input Tokens,Output Tokens,Latency,Estimated Cost USD
+A_Original,ORD-5012,ORD-5012,Yes,33,6,0.994,2.49e-05
+B_Short,ORD-5012,Order ID: ORD-5012,Yes,24,9,0.41,2.97e-05
+C_Structured,ORD-5012,ORD-5012,Yes,33,6,0.684,2.49e-05
+A_Original,ORD-7821,ORD-7821,Yes,33,6,0.436,2.49e-05
+B_Short,ORD-7821,Order ID: ORD-7821,Yes,24,9,1.202,2.97e-05
+C_Structured,ORD-7821,ORD-7821,Yes,33,6,0.506,2.49e-05
+A_Original,ORD-6346,ORD-6346,Yes,33,6,0.7,2.49e-05
+B_Short,ORD-6346,Order ID: ORD-6346,Yes,24,9,1.04,2.97e-05
+C_Structured,ORD-6346,ORD-6346,Yes,33,6,1.38,2.49e-05
+A_Original,ORD-2005,ORD-2005,Yes,34,6,0.482,2.52e-05
+B_Short,ORD-2005,Order ID: ORD-2005,Yes,25,9,0.598,3e-05
+C_Structured,ORD-2005,ORD-2005,Yes,34,6,0.5,2.52e-05
+A_Original,ORD-4689,ORD-4689,Yes,33,6,0.841,2.49e-05
+B_Short,ORD-4689,Order ID: **ORD-4689**,Yes,24,11,0.802,3.47e-05
+C_Structured,ORD-4689,ORD-4689,Yes,33,6,0.561,2.49e-05
