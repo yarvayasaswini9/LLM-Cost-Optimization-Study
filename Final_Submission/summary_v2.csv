@@ -1,0 +1,3 @@
+strategy,calls,cache_hits,cache_hit_pct,input_tokens,output_tokens,thinking_tokens,estimated_cost_per_1k_usd,measured_baseline_cost_per_1k_usd,billing_source,total_cost_usd
+baseline,20,0,0.0,530,2800,3600,3.26625,,token_estimate,0.065325
+optimized,20,2,10.0,368,1720,800,1.001205,,token_estimate,0.0200241

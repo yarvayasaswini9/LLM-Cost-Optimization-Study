@@ -14,7 +14,8 @@ def fake_embed(text: str) -> list[float]:
 def fake_llm_call(tier: str, prompt: str, max_tokens: int = 256):
     in_tok = max(1, len(prompt) // 4)
     out_tok = min(max_tokens, 60 if tier == "mini" else 140)
-    return f"[{tier}] answer for: {prompt[:40]}", in_tok, out_tok, 0
+    thinking_tok = 0 if tier == "mini" else min(max_tokens // 2, 180)
+    return f"[{tier}] answer for: {prompt[:40]}", in_tok, out_tok, 0, thinking_tok
 
 def run_experiment(queries: list[dict], logger: TelemetryLogger):
     cache = HybridCache(embed_fn=fake_embed, threshold=0.92)
@@ -30,7 +31,7 @@ def run_experiment(queries: list[dict], logger: TelemetryLogger):
         comp_prompt = compress_prompt("Helpful assistant.", ctx, q, max_chunks=2)
         cached = cache.get(comp_prompt)
         if cached is not None:
-            _, rec_opt = timed_call("optimized", "mini", lambda: (cached[0], 0, 0, 0), cache_hit=True)
+            _, rec_opt = timed_call("optimized", "mini", lambda: (cached[0], 0, 0, 0, 0), cache_hit=True)
         else:
             tier = route_model(q, context_chars=sum(len(c) for c in ctx))
             resp, rec_opt = timed_call("optimized", tier, lambda: fake_llm_call(tier, comp_prompt, 200))
@@ -53,11 +54,9 @@ def print_summary(logger: TelemetryLogger):
         print(f"{name:<12} {s['calls']:>6} {hit_pct:>6.1f}% {s['cost']:>10.6f} {avg_ms:>8.1f}")
 
 if __name__ == "__main__":
-    sample_queries = [
-        {"query": "Extract order ID from invoice", "context": ["Invoice #9912", "Invoice #9912"]},
-        {"query": "Extract the order ID from this invoice", "context": ["Invoice #9912"]},
-        {"query": "Compare SQL vs NoSQL trade-offs for ledger writes", "context": ["ACID matters"]},
-    ]
-    logger = TelemetryLogger()
-    run_experiment(sample_queries, logger)
+    from src.report import export_summary_csv, load_queries
+    queries = load_queries("data/eval_queries.jsonl")
+    logger = TelemetryLogger(path="reports/runs_v2.jsonl")
+    run_experiment(queries, logger)
     print_summary(logger)
+    export_summary_csv("reports/runs_v2.jsonl", "reports/summary_v2.csv")
